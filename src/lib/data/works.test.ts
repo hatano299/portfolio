@@ -12,4 +12,10 @@ describe("works.json", () => {
     expect(aboutWork?.title).toBe("about");
     expect(aboutWork?.image_url).toBe("/favicon/apple-touch-icon.png");
   });
+
+  const internalWorks = works.filter((work) => work.link_url.startsWith("/"));
+  it.each(internalWorks)("work(id=$id)の内部リンクは実在するルートを指す", (work) => {
+    // Assert
+    expect(Object.values(ROUTES)).toContain(work.link_url);
+  });
 });
